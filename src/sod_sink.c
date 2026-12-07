@@ -33,10 +33,29 @@ static struct timespec db_sink_time = {
  /*  [sink debounce ] */ 
 static void sink_db(void *data,uint64_t expirations ){
 
-   sod_sink *user_data = data; 
+   sod_sink *user_data = data;
+  
+   /* increasing volume for speaker at night mode 
+    * to make it audible 
+    */ 
+
+   _Bool marker=FALSE; 
+  if ( user_data -> L == SINK_SPEAKER &&  user_data -> parent -> T_volume <= Night_Vol && user_data -> sink_ready ){ 
+    
+              float night_boost = user_data -> parent -> T_volume + NIGHT_BOOST_SPEAKER; 
+
+	   sod_sink_set_volume(user_data, night_boost);
+	   marker=TRUE; 
+  }
 
 
-   if ( user_data -> sink_ready) 
+	   if ( marker) 
+		   return;  
+
+ /*  
+  sod_error ("Volume after: %f  \n ", user_data -> parent -> T_volume);  
+*/ 
+   if ( user_data -> sink_ready &&  ! (user_data -> L ==  SINK_SPEAKER && user_data -> parent  -> T_volume == Night_Vol)) 
     sod_sink_set_volume( user_data, user_data -> parent ->  T_volume);
 
 

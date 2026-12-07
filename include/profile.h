@@ -41,12 +41,16 @@
  */ 
 
 
-#define Library_Vol  40     // 74% 
-#define Focus_Vol    9      //45 %
-#define Office_Vol   60     // 84%
+#define Library_Vol  40.     // 74% 
+#define Focus_Vol    9.      //45 %
+#define Office_Vol   60.     // 84%
+
+#define NIGHT_BOOST_SPEAKER 0.011f       // adding 5% for speaker to be more audible 
+				  //
+				 
 #define Night_Vol    0.015   // 25%
-#define Meeting_Vol  22      // 60%      
-#define Gaming_Vol   358     // 153%
+#define Meeting_Vol  22.      // 60%      
+#define Gaming_Vol   358.     // 153%
 
 
 
@@ -54,7 +58,7 @@ struct sod_profile {
 
 	 const char  *P_name;     /* profile name */
 
-	int Volume;               /* profile volume */ 
+	 float Volume;               /* profile volume */ 
 
 	bool mic_on;             /* profile mic setting */ 
 
