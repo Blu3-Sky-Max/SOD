@@ -11,7 +11,7 @@
 
 void  sod_apply_profile(const struct sod_profile *p , sod_info * data){ 
 
-	 if ( p -> Volume >= 1 ) { 
+	 if ( p -> Volume >= 1.f ) { 
 		  data -> T_mic_on= p -> mic_on;
 		  data -> T_volume = p -> Volume / 100.0f; 
 	 } 
