@@ -1,12 +1,13 @@
 
+ASM=Sod_asm.s 
 
-BLU3=gcc -g
+BLU3=gcc -g 
 
 OUTPUT=sod
 
 SRC=src
 
-CFLAGS = -I include -Wall  $(shell pkg-config --cflags --libs libpipewire-0.3)
+CFLAGS = -I include -Wall  $(shell pkg-config --cflags --libs libpipewire-0.3) 
 
 LIBS=-lm
 
