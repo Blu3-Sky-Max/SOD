@@ -13,7 +13,7 @@ SOD is a Linux daemon written in C that watches the PipeWire audio graph, applie
 - **Auto mute/unmute (ducking):** when a tracked app starts playing, other playing tracked apps are muted. When the newest app stops, apps that SOD muted are unmuted again. Mutes you make yourself are left alone.
 - **Newest node wins:** starting playback in Chrome while Firefox is playing mutes Firefox and leaves Chrome audible.
 - **Microphone awareness:** when an app opens a capture stream (for example a browser call), playing apps are muted. They come back when the last capture stream stops. Hardware mic nodes only report state and never trigger mutes.
-- **Tracked apps:** Google Chrome, Firefox, GNOME Boxes and Spotify, held in a `tracked_apps[]` list.
+- **Tracked apps:** Google Chrome, Firefox, GNOME Boxes, Virt Manager and Spotify, held in a `tracked_apps[]` list.
 - **Dynamic node tracking:** streams are discovered as they appear in the PipeWire registry and cleaned up when they disappear. This covers apps that create a new stream each time playback restarts.
 - **State debouncing:** PipeWire nodes flicker between running and idle during normal playback. SOD settles each node's state with a per-node timer before it acts.
 - **Clean shutdown:** SIGINT and SIGTERM stop the main loop and run an explicit teardown path.
