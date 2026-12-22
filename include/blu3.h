@@ -20,7 +20,6 @@
 #include <signal.h>
 #include <pthread.h>
 
-
 struct sink;  
 /* [EACH APP PROXY HANDLER] */
 
@@ -135,6 +134,8 @@ typedef struct sod_info_s{
    uint32_t n_sod_sink; 
 
     
+   struct pw_impl_module *sod_bass; 
+
 
 } sod_info; 
 
