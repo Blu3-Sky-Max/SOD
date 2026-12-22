@@ -1,7 +1,7 @@
+#include "bass.h" 
 #include "blu3.h"
 #include "mic.h"
 #include "sink.h" 
-
 
 
 /* 
@@ -635,8 +635,16 @@ sod_data.sod_sink = calloc (SINK_MAX,sizeof (*sod_data.sod_sink));
 
 sod_data.sod_loop=pw_main_loop_new(NULL); 
 sod_data.sod_cached_loop=pw_main_loop_get_loop(sod_data.sod_loop); 
+
 sod_data.sod_context=pw_context_new(pw_main_loop_get_loop(sod_data.sod_loop),NULL,0);
+
+sod_data.sod_bass=pw_context_load_module ( sod_data.sod_context, "libpipewire-module-filter-chain" ,sod_bass_args,  NULL ) ;	
+
+
 sod_data. sod_core=pw_context_connect(sod_data.sod_context,NULL,0); 
+  
+  if ( ! sod_data.sod_bass) 
+	sod_error ("Bass filter failed to load modules"); 
 
  
 struct spa_source *sod_SigInt= pw_loop_add_signal(sod_data.sod_cached_loop, SIGINT, sod_signal, sod_data.sod_loop); 
@@ -817,14 +825,28 @@ if ( sod_data.mic_count > 0){
    } 	   
 
 
+ /* teardown of  bass */
+
+   if ( sod_data.sod_bass){ 
+        pw_impl_module_destroy (sod_data.sod_bass); 
+	
+	sod_data.sod_bass=NULL; 
+
+   } 
 
 
 
  
 pw_proxy_destroy((struct pw_proxy *)sod_data.sod_registry);
+
+
 pw_core_disconnect(sod_data.sod_core);
+
+
 pw_context_destroy(sod_data.sod_context);
-pw_loop_destroy_source (sod_data.sod_cached_loop, sod_SigInt); 
+
+pw_loop_destroy_source (sod_data.sod_cached_loop, sod_SigInt);
+
 pw_loop_destroy_source (sod_data.sod_cached_loop, sod_SigTerm); 
  pw_main_loop_destroy ( sod_data.sod_loop); 
 
