@@ -24,7 +24,7 @@ static const char * sod_bass_args =  "{"
 " type = builtin "
 "name = bass "			
 "label = bq_lowshelf "
-	"control = { \"Freq\" = 250.0 \"Q\" = 0.7 \"Gain\" = 80.0 }"
+	"control = { \"Freq\" = 250.0 \"Q\" = 0.7 \"Gain\" = 80.0 }"  /* low shelf: boosts below Freq (Hz) by Gain (dB); Q shapes the slope */ 
 		       	 
 		"} "
 		"]" 
@@ -37,7 +37,7 @@ static const char * sod_bass_args =  "{"
  " capture.props = { "
 	 " node.name= \"effect_input.sod_bass\" "  
 	"	  media.class= Audio/Sink  " 
- " filter.smart = true "  /* filter here only allow sod bass on current default sink */ 
+ " filter.smart = true "        /* smart filter: WirePlumber inserts it before the default sink */ 
 "   filter.smart.name = \"SOD_Bass\" "  
 "} " 
 
