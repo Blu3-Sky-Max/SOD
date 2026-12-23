@@ -13,8 +13,8 @@ LIBS=-lm
 
 CFLAGS += -MMD -MP
 
-$(OUTPUT): main.o profile.o mute.o source.o capture.o signal.o sink.o sink_reset.o latch.o
-	$(BLU3) -o $(OUTPUT) main.o profile.o mute.o source.o capture.o signal.o sink.o sink_reset.o latch.o $(CFLAGS) $(LIBS)
+$(OUTPUT): main.o profile.o mute.o source.o capture.o signal.o sink.o sink_reset.o latch.o bass.o
+	$(BLU3) -o $(OUTPUT) main.o profile.o mute.o source.o capture.o signal.o sink.o sink_reset.o latch.o  bass.o $(CFLAGS) $(LIBS)
 
 
 main.o: $(SRC)/main.c
@@ -52,6 +52,10 @@ latch.o:  $(SRC)/sod_latch.c
 clean:
 	@rm -f *.o $(OUTPUT)
 
-OBJS = main.o profile.o mute.o source.o capture.o signal.o sink.o sink_reset.o
+bass.o: $(SRC)/sod_bass.c 
+	@$(BLU3) -c $(SRC)/sod_bass.c  -o bass.o $(CFLAGS)
+
+
+OBJS = main.o profile.o mute.o source.o capture.o signal.o sink.o sink_reset.o bass.o 
 
 -include $(OBJS:.o=.d)
