@@ -3,13 +3,14 @@
 
 #define SOD_BASS__H 
 
+#include "blu3.h" 
 
 #include <pipewire/impl-module.h>
 
 
 
 
-
+#ifdef SOD_B_ARGS
 
 static const char * sod_bass_args =  "{"
 
@@ -23,7 +24,7 @@ static const char * sod_bass_args =  "{"
 " type = builtin "
 "name = bass "			
 "label = bq_lowshelf "
-	"control = { \"Freq\" = 120.0 \"Q\" = 0.7 \"Gain\" = 6.0 }"
+	"control = { \"Freq\" = 250.0 \"Q\" = 0.7 \"Gain\" = 80.0 }"
 		       	 
 		"} "
 		"]" 
@@ -36,7 +37,9 @@ static const char * sod_bass_args =  "{"
  " capture.props = { "
 	 " node.name= \"effect_input.sod_bass\" "  
 	"	  media.class= Audio/Sink  " 
- " } " 
+ " filter.smart = true "  /* filter here only allow sod bass on current default sink */ 
+"   filter.smart.name = \"SOD_Bass\" "  
+"} " 
 
 " playback.props = { " 
    " 	 node.name= \"effect_output.sod_bass\" "  
@@ -45,13 +48,14 @@ static const char * sod_bass_args =  "{"
 " } "
 "}" ; 
 
+#endif 
 
 
 
 
 
 
-
+int  sod_load_up_bass( sod_info * );
 
 
 
