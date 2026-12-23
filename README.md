@@ -1,6 +1,6 @@
 # SOD: Context-Aware Audio Orchestrator for Linux
 
-> **Status: alpha.** Core features work and are tested daily on Fedora (GNOME,KDE Plasma, PipeWire). DSP, audio routing and log-file output are not built yet. See [Roadmap](#roadmap) and [Known limitations](#known-limitations).
+> **Status: alpha.** Core features work and are tested daily on Fedora (GNOME and KDE Plasma, PipeWire). DSP and audio routing are not built yet. See [Roadmap](#roadmap) and [Known limitations](#known-limitations).
 
 SOD is a Linux daemon written in C that watches the PipeWire audio graph, applies a volume profile to the system output, and automatically mutes and unmutes apps so only one plays at a time. It talks to PipeWire through its native C API and has no GUI: you pick a profile, and SOD keeps the audio session in order while it runs.
 
@@ -9,7 +9,8 @@ SOD is a Linux daemon written in C that watches the PipeWire audio graph, applie
 ## Features
 
 - **Profiles:** `sod --profile <profile_name>` sets the system output volume and microphone state for the session.
-- **Sink volume control:** SOD binds the audio sink's PipeWire device and writes stereo channel volumes through the `Route` param, clamped to a safe range. The GNOME master volume slider follows the profile.
+- **Sink volume control:** SOD binds the audio sink's PipeWire device and writes stereo channel volumes through the `Route` param, clamped to a safe range. The desktop’s master volume slider follows the profile.
+- **Night bass boost:** the `night` profile loads a low-shelf bass filter through PipeWire’s filter-chain module; other profiles release it.
 - **Auto mute/unmute (ducking):** when a tracked app starts playing, other playing tracked apps are muted. When the newest app stops, apps that SOD muted are unmuted again. Mutes you make yourself are left alone.
 - **Newest node wins:** starting playback in Chrome while Firefox is playing mutes Firefox and leaves Chrome audible.
 - **Microphone awareness:** when an app opens a capture stream (for example a browser call), playing apps are muted. They come back when the last capture stream stops. Hardware mic nodes only report state and never trigger mutes.
@@ -41,6 +42,7 @@ Profile values live in `include/profile.h`. Volumes are clamped to the 1.5% to 1
 6. Profile volume is written to the audio sink: SOD binds the sink's `Device`, reads its `Route` params, and writes the new channel volumes back through `SPA_PARAM_Route` (`sod_sink.c`).
 7. When a node is removed, SOD destroys its timer and listener, frees the slot, and keeps the tracker array packed.
 8. Mic-aware muting: apps that capture audio (`Stream/Input/Audio`) trigger auto-mute of playing apps, tracked with a reference count so apps restore only when the last capture stream stops.
+9. For the Night profile, SOD loads `libpipewire-module-filter-chain` with a low-shelf filter (`include/bass.h`, `sod_bass.c`) and destroys the module when it is no longer needed.
 
 The read path (`sod_node_param`) is strictly read-only. All writes go through dedicated functions, which avoids feedback loops between the parameter callback and PipeWire.
 
@@ -49,7 +51,7 @@ The read path (`sod_node_param`) is strictly read-only. All writes go through de
 ```
 SOD/
 ├── src/            # daemon, profile, mute, sink, mic and capture logic
-├── include/        # blu3.h, profile.h, conf.h, sink.h, mic.h, capture.h, ...
+├── include/        # blu3.h, profile.h, conf.h, sink.h, mic.h, capture.h, bass.h, ...
 ├── systemd/        # systemd unit file
 ├── Makefile
 ├── LICENSE
@@ -77,7 +79,7 @@ $ ./sod --profile <profile name>   #profile name:  such as gaming, night, office
 To remove:
 
 ```bash
-$ sudo make uninstall
+$ sudo -rf SOD
 ```
 
 ## Usage
@@ -105,8 +107,7 @@ Stop it with Ctrl+C. Once it is running, play audio in Chrome, Firefox, Spotify 
 - [x] Microphone awareness (capture-stream auto-mute)
 - [x] Sink volume control through the PipeWire device `Route` param
 - [x] Full teardown on exit (app tracker, sinks, captures, microphone controllers)
-- [ ] Per-profile bass EQ and use of media keys (`media.role`, title, artist) as context
-- [ ] Full log file output
+- [x] Bass boost (low-shelf filter) for the Night profile
 - [ ] Audio routing
 - [ ] DSP (PipeWire echo-cancel module, noise cancellation)
 
