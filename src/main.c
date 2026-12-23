@@ -8,7 +8,7 @@
 #define DEBUG
 */
 
-
+static const char *bass_bad_option = RED "Bad Options To Bass\n""usage:sod --bass <on/off>\n" RESET ;
 
 static void sod_newest_node(sod_app_handler  *running) {
 
@@ -78,6 +78,7 @@ static void sod_unmuted_auto_mt( sod_info *restore_mt){
 /* [option] */
 struct option sod_option[] = {
         {"profile",required_argument,NULL, 'p'},
+	{ "bass" , required_argument, NULL, 'b' }, 
         {NULL}, 
 
 };
@@ -85,7 +86,8 @@ struct option sod_option[] = {
 
 /* show_case */
 const char  *show_case= RED"usage:"RESET "sod --profile <profile_modes>\n" \
-                          CYAN "\n<profile_modes>\n"RESET "     night  library gaming office meeting night\n";
+			"\tsod --bass   <on/off> \n"\
+			CYAN "\n<profile_modes>\n"RESET "     night  library gaming office meeting night\n";
 
 
 /* [debounce timer] */
@@ -575,20 +577,43 @@ if  (__argc != 3 ){
        exit(INC_ARG);        
 } 
 
-if ( (char_c=getopt_long(__argc,__argv,"p:", sod_option, NULL) ) !=-1)  { 
+while ( (char_c=getopt_long(__argc,__argv,"p:b:", sod_option, NULL) ) !=-1)  { 
 
-	if ( char_c != 'p' ){ 
-            sod_print(show_case); 
-	    exit (BAD_OPTION); 
+	switch ( char_c ) { 
 
-	} 
+	case 'p': 
+
+
 
 	for (int i=0; i<N_PROFILE; i++)
-		if (strcmp(optarg,profiles[i].P_name)==0){ 
+		if (strcmp(optarg,profiles[i].P_name)==0) { 
 
 			Match_index = i;
 		       break; 
-		} 	       
+
+		} 
+
+	     break; 
+
+	case 'b':
+
+	      if (strcmp(optarg, "on")==0 || strcmp (optarg, "off" ) == 0 ){ 
+
+
+		     sod_print("Parse Work\n");
+	      } 
+	      else { 
+		      sod_print( bass_bad_option); 
+		      exit(BAD_OPTION_BASS);
+	      }  
+
+		    break; 
+	
+	default: 
+		    sod_print(show_case) ; 
+		       exit (BAD_OPTION); 
+	}  
+			
 } 
 
 
