@@ -48,6 +48,12 @@ static void sink_db(void *data,uint64_t expirations ){
 	   marker=TRUE; 
   }
 
+    if ( user_data -> parent -> T_volume <= Night_Vol )
+	    sod_load_up_bass(user_data -> parent); 
+
+    else 
+	     sod_release_bass( user_data -> parent); 
+
 
 	   if ( marker) 
 		   return;  
