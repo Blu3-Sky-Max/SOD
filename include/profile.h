@@ -10,7 +10,7 @@
 #define __COLOR__
 #include "color.h"
 
- 
+
 /*  [Operating profile] */
 
 #ifndef  _OPERATING_PROFILE__  

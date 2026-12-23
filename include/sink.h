@@ -8,6 +8,8 @@
 
 #include "blu3.h" 
 
+#include "bass.h" 
+
 #include "latch.h" 
 
 #define SINK_MAX  16 
@@ -55,6 +57,7 @@ void sod_sink_set_volume(sod_sink *p, float watch_);
 
 
  void sod_sink_remove(void *data, uint32_t id);
+ void sod_release_bass(sod_info *b); 
 
 void sod_sink_set_capture_sink(sod_sink *capture_, const uint32_t size, const int32_t sink_input_index , const int32_t sink_input_device);
 #endif /* [AUDIO_SINK__] */ 
