@@ -176,7 +176,9 @@ typedef enum  {
 
        	BAD_OPTION,     /* bad option */ 
 
-	ALLOC_FAIL,      /* allocation fail */  
+	ALLOC_FAIL,      /* allocation fail */ 
+        
+        BAD_OPTION_BASS,  /* bad options for bass */ 	
 
 	UNKOWN_PROFILE    /* unkown profile */ 
 
