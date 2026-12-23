@@ -566,7 +566,7 @@ pthread_sigmask(SIG_BLOCK, &set, NULL);
 sod_info sod_data; 
  pw_init(NULL, NULL);
 
- int char_c ,  Match_index= -1; 
+ int char_c ,  Match_index= -1, leak_chk=0; 
 
 if  (__argc != 3 ){  
        sod_print(show_case); 
@@ -638,15 +638,17 @@ sod_data.sod_cached_loop=pw_main_loop_get_loop(sod_data.sod_loop);
 
 sod_data.sod_context=pw_context_new(pw_main_loop_get_loop(sod_data.sod_loop),NULL,0);
 
-sod_data.sod_bass=pw_context_load_module ( sod_data.sod_context, "libpipewire-module-filter-chain" ,sod_bass_args,  NULL ) ;	
-
 
 sod_data. sod_core=pw_context_connect(sod_data.sod_context,NULL,0); 
   
-  if ( ! sod_data.sod_bass) 
-	sod_error ("Bass filter failed to load modules"); 
-
+ if ( sod_data.sod_context && sod_data.T_volume <= Night_Vol){ 	
+     
+	leak_chk= sod_load_up_bass(&sod_data);
+ } 
  
+ if ( leak_chk) 
+	exit(ALLOC_FAIL); 
+
 struct spa_source *sod_SigInt= pw_loop_add_signal(sod_data.sod_cached_loop, SIGINT, sod_signal, sod_data.sod_loop); 
 struct spa_source *sod_SigTerm= pw_loop_add_signal(sod_data.sod_cached_loop, SIGTERM, sod_signal, sod_data.sod_loop);
   
