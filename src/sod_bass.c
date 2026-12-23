@@ -3,7 +3,7 @@
 #include "bass.h" 
 
 
-
+   /* bass module destroyed: remove its listener and clear the pointer */  
 static void sod_destory_bass (void * user_data) { 
 
 	sod_info *bass_data = user_data; 
@@ -15,7 +15,9 @@ static void sod_destory_bass (void * user_data) {
 
 }  
 
-
+  
+   
+    /* [Sod bass event callback ] */ 
 
 static const struct pw_impl_module_events  sod_bass_event = { 
 
@@ -30,6 +32,7 @@ static const struct pw_impl_module_events  sod_bass_event = {
 
 
 
+ /* [load the bass filter if not already loaded (caller uses it for Night] */ 
 
 int  sod_load_up_bass( sod_info * bass) { 
 
@@ -39,7 +42,7 @@ int  sod_load_up_bass( sod_info * bass) {
 		
 		if ( ! bass ->  sod_bass){
 			
-			sod_error ("Bass filter failed to load modules");
+			sod_error ("Bass filter failed to load modules \n");
 			
 			return ALLOC_FAIL;
 		
@@ -56,7 +59,7 @@ int  sod_load_up_bass( sod_info * bass) {
 
 
 } 
-
+  /*[release  bass if not night_vol and node sod_bass loaded] */ 
 void sod_release_bass(sod_info *b_r) { 
    
 
