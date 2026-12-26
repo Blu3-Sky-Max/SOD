@@ -63,8 +63,13 @@ int  sod_load_up_bass( sod_info * bass) {
 void sod_release_bass(sod_info *b_r) { 
    
 
-	 if ( b_r -> sod_bass) 
-		 pw_impl_module_destroy( b_r -> sod_bass); 
+	 if ( b_r -> sod_bass) {
+
+	        b_r -> bass_status = FALSE; 
+
+		 pw_impl_module_destroy( b_r -> sod_bass);
+
+	 }  
 
 
 } 
