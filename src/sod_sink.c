@@ -48,7 +48,7 @@ static void sink_db(void *data,uint64_t expirations ){
 	   marker=TRUE; 
   }
 
-    if ( user_data -> parent -> T_volume <= Night_Vol )
+    if (  user_data -> parent -> bass_status == TRUE )
 	    sod_load_up_bass(user_data -> parent); 
 
     else 
@@ -58,7 +58,7 @@ static void sink_db(void *data,uint64_t expirations ){
 	   if ( marker) 
 		   return;  
 
- /*  
+ /* 
   sod_error ("Volume after: %f  \n ", user_data -> parent -> T_volume);  
 */ 
    if ( user_data -> sink_ready &&  ! (user_data -> L ==  SINK_SPEAKER && user_data -> parent  -> T_volume == Night_Vol)) 
