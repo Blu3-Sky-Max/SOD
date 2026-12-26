@@ -136,7 +136,9 @@ typedef struct sod_info_s{
     
    struct pw_impl_module *sod_bass; 
 
-   struct spa_hook sod_bass_registry; 
+   struct spa_hook sod_bass_registry;         /* bass event tracker */ 
+
+   bool  bass_status;  
 
 
 } sod_info; 
