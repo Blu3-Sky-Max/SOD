@@ -57,6 +57,6 @@ static const char * sod_bass_args =  "{"
 
 int  sod_load_up_bass( sod_info * );
 
-
+void sod_bass_signal_handler ( void * d, int sig_n); 
 
 #endif  /* end of sod  bass */  
