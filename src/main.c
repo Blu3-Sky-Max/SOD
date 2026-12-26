@@ -4,6 +4,9 @@
 #include "sink.h" 
 
 
+
+
+
 /* 
 #define DEBUG
 */
@@ -555,20 +558,31 @@ static const struct pw_registry_events  sod_registry_events = {
 
 int main(int __argc, char *__argv[]) { 
 
-sigset_t set; 
+sigset_t s_set;
 
-sigemptyset(&set); 
+sigemptyset(&s_set);
 
-sigaddset(&set, SIGINT); 
+  /* ctrl c*/ 
+sigaddset(&s_set, SIGINT); 
 
-sigaddset(&set,SIGTERM);
+ /* use kill */ 
+sigaddset(&s_set,SIGTERM);
 
-pthread_sigmask(SIG_BLOCK, &set, NULL); 
+/* [User-defined signal 1]  respond for bass on */ 
+sigaddset (&s_set,  SIGUSR1 ); 
+
+/* [User-defined signal 2]  respond for bass off */ 
+
+sigaddset (&s_set , SIGUSR2); 
+
+pthread_sigmask(SIG_BLOCK, &s_set, NULL); 
 
 sod_info sod_data; 
  pw_init(NULL, NULL);
 
- int char_c ,  Match_index= -1, leak_chk=0; 
+ int char_c ,  Match_index= -1, leak_chk=0;
+
+ _Bool Bass_T = FALSE;  
 
 if  (__argc != 3 ){  
        sod_print(show_case); 
@@ -597,10 +611,10 @@ while ( (char_c=getopt_long(__argc,__argv,"p:b:", sod_option, NULL) ) !=-1)  {
 
 	case 'b':
 
-	      if (strcmp(optarg, "on")==0 || strcmp (optarg, "off" ) == 0 ){ 
+	      if (strcmp(optarg, "on")==0 || strcmp (optarg, "off" ) == 0 ){
 
-
-		     sod_print("Parse Work\n");
+		      if (strcmp (optarg, "on") == 0 ) 
+			      Bass_T = TRUE; 
 	      } 
 	      else { 
 		      sod_print( bass_bad_option); 
@@ -668,6 +682,8 @@ sod_data. sod_core=pw_context_connect(sod_data.sod_context,NULL,0);
   
  if ( sod_data.sod_context && sod_data.T_volume <= Night_Vol){ 	
      
+	 sod_data.bass_status = TRUE;
+
 	leak_chk= sod_load_up_bass(&sod_data);
  } 
  
@@ -675,6 +691,11 @@ sod_data. sod_core=pw_context_connect(sod_data.sod_context,NULL,0);
 	exit(ALLOC_FAIL); 
 
 struct spa_source *sod_SigInt= pw_loop_add_signal(sod_data.sod_cached_loop, SIGINT, sod_signal, sod_data.sod_loop); 
+
+struct spa_source *sod_bass_on= pw_loop_add_signal(sod_data.sod_cached_loop, SIGUSR1, sod_bass_signal_handler , &sod_data); 
+
+struct spa_source *sod_bass_off= pw_loop_add_signal(sod_data.sod_cached_loop,SIGUSR2 ,sod_bass_signal_handler , &sod_data); 
+
 struct spa_source *sod_SigTerm= pw_loop_add_signal(sod_data.sod_cached_loop, SIGTERM, sod_signal, sod_data.sod_loop);
   
 
@@ -871,6 +892,11 @@ pw_core_disconnect(sod_data.sod_core);
 
 
 pw_context_destroy(sod_data.sod_context);
+
+pw_loop_destroy_source (sod_data.sod_cached_loop, sod_bass_on);
+
+pw_loop_destroy_source (sod_data.sod_cached_loop,sod_bass_off );
+
 
 pw_loop_destroy_source (sod_data.sod_cached_loop, sod_SigInt);
 
