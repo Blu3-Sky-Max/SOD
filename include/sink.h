@@ -43,7 +43,7 @@ typedef struct sink {
 
    struct pw_loop   *sink_cached_loop_db;
 
-   int32_t  sink_input_done;                    /* check if an input is been set */  
+   int32_t  sink_input_done;                    /* check if an input as been set */  
 
     sod_sink_latch L;                           /* latching device */ 
 
