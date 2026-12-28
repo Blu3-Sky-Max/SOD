@@ -170,6 +170,7 @@ void sod_capture_w(sod_info * , sod_app_handler * );
 
 void sod_signal( void * data, int signal_num); 
 
+int sod_bass_controller (const char **argv ); 
 
 int sod_pid_(void); 
 
@@ -189,13 +190,28 @@ typedef enum  {
 
 	FAIL_FILE_A,     /* FAILED FILE Open/write/amend */
 
-        FAIL_CHMOD,      /* FAILED CHMOD */ 	
+        FAIL_CHMOD,      /* FAILED CHMOD */ 
+       
+        FAIL_KILL,	
 
 	UNKOWN_PROFILE    /* unkown profile */ 
 
 
 }sod_exit_status;	
 
+
+/* BASS EXIT CODE */ 
+
+typedef enum 
+{ 
+	BASS_ON, 
+
+	BASS_OFF,
+
+	BASS_NONE
+
+#define         BASS_SUCCESSFULLY	0 
+}Bass_S; 
 
 
 #endif         /* BLU3_SKY__ */ 
