@@ -583,7 +583,6 @@ sod_info sod_data;
 
  int char_c ,  Match_index= -1, leak_chk=0;
 
- _Bool Bass_T = FALSE;  
 
 if  (__argc != 3 ){  
        sod_print(show_case); 
@@ -614,8 +613,27 @@ while ( (char_c=getopt_long(__argc,__argv,"p:b:", sod_option, NULL) ) !=-1)  {
 
 	      if (strcmp(optarg, "on")==0 || strcmp (optarg, "off" ) == 0 ){
 
-		      if (strcmp (optarg, "on") == 0 ) 
-			      Bass_T = TRUE; 
+		      int Bass_check = sod_bass_controller ( (const char **) __argv);   
+
+		      if ( Bass_check == BASS_ON ) 
+		      {
+			      sod_print(RED"BASS ON SUCCESSFULLY\n"RESET); 
+
+			      exit (BASS_SUCCESSFULLY);
+		      }  
+		      else
+			      if ( Bass_check == BASS_OFF)
+			      {  
+				      sod_print(RED"BASS OFF SUCCESSFULLY\n"RESET);
+
+				     exit (BASS_SUCCESSFULLY); 
+			      }  
+			      else 
+				      return  FAIL_KILL;
+
+		      exit (BAD_OPTION_BASS); 
+
+
 	      } 
 	      else { 
 		      sod_print( bass_bad_option); 
