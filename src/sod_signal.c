@@ -56,7 +56,7 @@ int sod_pid_(void) {
          get_user_env = getenv ("XDG_RUNTIME_DIR"); 	 /*get user runtime envirnoment */ 
 
 	 if ( get_user_env == NULL) {  
-		 sod_error("Failed to create runtime DIR\n" ) ; 
+		 sod_error("Failed to locate user runtime DIR\n" ) ; 
 	    return FAIL_CREATING_ENV ; 
 	 } 
           
@@ -66,7 +66,7 @@ int sod_pid_(void) {
 
 	  if ( size_n <= 0 || size_n >= sizeof(sod_runtime) ){ 
 
-		  sod_error ("Runtime time file failedi\n" ); 
+		  sod_error ("Runtime time file failed to creae\n" ); 
 
 			  return FAIL_CREATING_ENV; 
 	  } 
@@ -101,4 +101,80 @@ int sod_pid_(void) {
 
 } 
 
+int sod_bass_controller (const char **argv ) {
+	
+	const char * get_user_env;  char sod_runtime [512]; 
+	
+	get_user_env = getenv ("XDG_RUNTIME_DIR"); /* you can't know forsure the user account will be 1000 let machine get it */
+	
+	
+	if ( get_user_env == NULL) {
+                 sod_error("Failed to locate user runtime DIR\n" ) ;
+            return FAIL_CREATING_ENV ;
+         }
+
+         int size_n =  snprintf(sod_runtime, sizeof(sod_runtime), "%s/sod.pid", get_user_env);  /* join the user runtime freedestop with string sod.pid
+                                                                                                   store it in sod_runtime
+                                                                                                   */
+
+          if ( size_n <= 0 || size_n >= sizeof(sod_runtime) ){
+
+                  sod_error ("Runtime time file failed to created\n" );
+
+                          return FAIL_CREATING_ENV;
+          }
+
+
+
+     __sod_log_p = fopen (sod_runtime,"r"); 
+
+     if (  _Sod_File_Checker (__sod_log_p) ){
+
+                sod_error ("SOD is not running\n" );
+
+                 return FAIL_FILE_A ;
+         }
+      
+     int _sod_pid_check, f_check; 
+
+
+    f_check =  fscanf(__sod_log_p, "%d",& _sod_pid_check);
+
+    fclose (__sod_log_p);  /* done using stream */  
+
+      if ( _sod_pid_check <= 1 && f_check <= 1 ) 
+
+	      return FAIL_FILE_A; 
+
+     if (  strcmp(argv[2], "on" ) == 0 ) {
+
+	    if ( kill (_sod_pid_check, SIGUSR1) == -1 ){ /* check man 2 kill */  
+
+		    sod_print("Bass On Failed\n"); 
+
+		    return FAIL_KILL; 
+		     } 
+
+	    return BASS_ON; 
+     } 
+
+      if (  strcmp(argv[2], "off" ) == 0 ) {
+
+            if ( kill (_sod_pid_check, SIGUSR2) == -1  ){
+
+                    sod_print("Bass Off Failed\n");
+
+                    return FAIL_KILL;
+                     }
+
+            return BASS_OFF;
+     }
+
+
+          
+
+
+  return BASS_NONE; 
+
+} 
 
