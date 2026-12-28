@@ -558,7 +558,8 @@ static const struct pw_registry_events  sod_registry_events = {
 
 int main(int __argc, char *__argv[]) { 
 
-sigset_t s_set;
+sigset_t s_set; 
+
 
 sigemptyset(&s_set);
 
@@ -638,6 +639,11 @@ while ( (char_c=getopt_long(__argc,__argv,"p:b:", sod_option, NULL) ) !=-1)  {
  }
 
 
+
+ if (  sod_pid_() ) { 
+		 exit (FAIL_FILE_A); 
+
+ } 
 
  spa_zero(sod_data); 
 
