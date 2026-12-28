@@ -3,11 +3,64 @@
 #include "sink.h"
 #include "log.h" 
 
+
+/* [ remove sod.pid file  ] */ 
+
+static int  sod_remove_pid ( void ) 
+{ 
+	  const char * get_user_env;  char sod_runtime [512];
+
+        get_user_env = getenv ("XDG_RUNTIME_DIR"); /* you can't know forsure the user account will be 1000 let shell get it */
+
+
+        if ( get_user_env == NULL) {
+                 sod_error("Failed to locate user runtime DIR\n" ) ;
+            return FAIL_CREATING_ENV ;
+         }
+
+         int size_n =  snprintf(sod_runtime, sizeof(sod_runtime), "%s/sod.pid", get_user_env);  /* join the user runtime freedestop with string sod.pid
+                                                                                                   store it in sod_runtime
+                                                                                                   */
+
+          if ( size_n <= 0 || size_n >= sizeof(sod_runtime) ){
+
+                  sod_error ("Runtime time file failed to created\n" );
+
+                          return FAIL_CREATING_ENV;
+          }
+
+
+
+
+	  if ( remove (sod_runtime) == -1 ) {
+		  
+		  sod_error ("Failed to remove %s\n",sod_runtime);
+
+		 return -1; 
+
+	  }  
+
+
+	  return 0; 
+
+} 
+
+
+
+
+                
+
+
+
+
 /* [signal  quit] */  
 void sod_signal( void * data, int signal_num) {
  
 	struct  pw_main_loop *main_loop = data;
-	
+
+	sod_remove_pid ( );
+       
+ 	
 	pw_main_loop_quit(main_loop);
 
 	SOD_PUT; 
