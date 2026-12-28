@@ -3,7 +3,10 @@
 
 #define BLU3_SKY__ 
 
-
+#define _GNU_SOURCE
+#include <sys/syscall.h>  /*  system call for sod */  
+#include <unistd.h> 
+#include <sys/types.h> 
 #include <spa/utils/hook.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -168,7 +171,7 @@ void sod_capture_w(sod_info * , sod_app_handler * );
 void sod_signal( void * data, int signal_num); 
 
 
-
+int sod_pid_(void); 
 
 
 /* [EXIT CODE] */ 
@@ -180,7 +183,13 @@ typedef enum  {
 
 	ALLOC_FAIL,      /* allocation fail */ 
         
-        BAD_OPTION_BASS,  /* bad options for bass */ 	
+        BAD_OPTION_BASS,  /* bad options for bass */
+        
+        FAIL_CREATING_ENV,  /* FAILED TO CREATE ENV */ 
+
+	FAIL_FILE_A,     /* FAILED FILE Open/write/amend */
+
+        FAIL_CHMOD,      /* FAILED CHMOD */ 	
 
 	UNKOWN_PROFILE    /* unkown profile */ 
 
