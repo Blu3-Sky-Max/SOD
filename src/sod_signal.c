@@ -1,6 +1,7 @@
 #include "blu3.h" 
 #include "bass.h" 
 #include "sink.h"
+#include "log.h" 
 
 /* [signal  quit] */  
 void sod_signal( void * data, int signal_num) {
@@ -37,6 +38,66 @@ void sod_bass_signal_handler ( void * d, int sig_n) {
   
 
 
+
+} 
+
+
+  /*  get process id */ 
+
+
+int sod_pid_(void) {
+
+	__pid_t sod_pid; 
+
+       const char *get_user_env; char sod_runtime[512];  
+
+	sod_pid = getpid () ;   /* get the process id */ 
+        
+         get_user_env = getenv ("XDG_RUNTIME_DIR"); 	 /*get user runtime envirnoment */ 
+
+	 if ( get_user_env == NULL) {  
+		 sod_error("Failed to create runtime DIR\n" ) ; 
+	    return FAIL_CREATING_ENV ; 
+	 } 
+          
+	 int size_n =  snprintf(sod_runtime, sizeof(sod_runtime), "%s/sod.pid", get_user_env);  /* join the user runtime freedestop with string sod.pid
+												   store it in sod_runtime
+												   */ 
+
+	  if ( size_n <= 0 || size_n >= sizeof(sod_runtime) ){ 
+
+		  sod_error ("Runtime time file failedi\n" ); 
+
+			  return FAIL_CREATING_ENV; 
+	  } 
+
+
+	 __sod_pid = fopen (sod_runtime, "w"); 
+
+	 if (  _Sod_File_Checker (__sod_pid) ){ 
+
+		sod_error ("Failed to open user path" ); 
+
+		 return FAIL_FILE_A ;
+	 }  
+
+          fprintf(__sod_pid, "%d\n", sod_pid); 
+
+	  /* do like to change the permission on the file */ 
+
+	  
+	  if ( _sod_file_chmod_rw_r(sod_runtime) ){
+
+		 sod_error("CHMOD FAILED\n " );  
+		  return FAIL_CHMOD; 
+	  } 
+
+
+
+	fclose (__sod_pid); 
+
+
+	return 0; 
 
 } 
 
