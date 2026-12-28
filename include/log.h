@@ -7,7 +7,7 @@
 #include "blu3.h"
 #include <sys/stat.h>
 
-FILE * __sod_log, * __sod_pid; 
+FILE * __sod_log_p, * __sod_pid; 
 
 
 
