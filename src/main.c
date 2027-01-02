@@ -682,7 +682,7 @@ sod_data.sod_sink = calloc (SINK_MAX,sizeof (*sod_data.sod_sink));
  if ( !sod_data.sod_sink){ 
 	 sod_print("Sorry can't allocate for sink\n"); 
 	 
-	 return ALLOC_FAIL; 
+	 exit (ALLOC_FAIL); 
  } 
 
 
